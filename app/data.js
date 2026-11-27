@@ -424,3 +424,28 @@ export const deals = [
 
 export const CATEGORIES = [...new Set(deals.map((d) => d.category))].sort();
 export const STORES = [...new Set(deals.map((d) => d.store))].sort();
+
+// Where each deal's price was read: the roundup article that reported it, so
+// a shopper can open the source and check the price themselves. The two
+// Tom's Guide roundups are linked through the readable copies the search
+// returned; the other links are the publishers' own pages.
+export const SOURCE_URLS = {
+  "9to5Mac, Amazon Black Friday live blog":
+    "https://9to5mac.com/2026/11/25/black-friday-deals-proled-macbook-airpods-ipad-mini/",
+  "9to5Mac / Product Bible":
+    "https://9to5mac.com/2026/11/25/black-friday-deals-proled-macbook-airpods-ipad-mini/",
+  "Popular Science, Best Black Friday Deals 2026":
+    "https://www.popsci.com/gear/best-black-friday-deals-2026/",
+  "CNN Underscored, Best Buy Black Friday deals":
+    "https://www.cnn.com/cnn-underscored/deals/best-buy-black-friday-deals-2026-11-26?cid=external-feeds_iluminar_meta",
+  "Tom's Guide, 30 Black Friday deals under $30":
+    "https://multikhabar.com/news/30-black-friday-deals-under-30-ive-handpicked-great-discounts-on-apple-yeti-skechers-and-more-b9de01ee",
+  "Tom's Guide, Black Friday streaming deals":
+    "https://multikhabar.com/news/black-friday-streaming-deals-live-todays-best-discounts-from-099-on-paramount-apple-tv-peacock-prime-8be2440e",
+  "DealNews, Walmart Black Friday Sale 2026":
+    "https://www.dealnews.com/Walmart-Black-Friday-Sale-2026-Up-to-88-off-free-shipping-w-35/22424133.html",
+  "Mobility Digest, Black Friday gaming deals":
+    "https://mobilitydigest.com/black-friday-2026-hottest-tech-deals/",
+  "Black Friday deals roundup, 26 November 2026":
+    "https://medium.com/@rizwansadiq2026/black-friday-2026-without-the-noise-the-only-tech-streaming-and-vpn-deals-actually-worth-your-bb7d145c9b8e",
+};

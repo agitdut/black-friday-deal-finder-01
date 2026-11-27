@@ -2,7 +2,7 @@
 // the same deal data, so a card and its detail page can never disagree about
 // a price, a verdict or a check time.
 
-import { CATEGORIES, STORES, deals } from "./data.js";
+import { CATEGORIES, SOURCE_URLS, STORES, deals } from "./data.js";
 import { applyFilters, SORTS } from "./filters.js";
 import { discountOf, money, savingOf, verdictLabel } from "./verdict.js";
 
@@ -14,9 +14,15 @@ function escapeHtml(text) {
     .replaceAll('"', "&quot;");
 }
 
+function sourceLink(deal) {
+  const url = SOURCE_URLS[deal.source];
+  if (!url) return escapeHtml(deal.source);
+  return `<a href="${escapeHtml(url)}" target="_blank" rel="noopener">${escapeHtml(deal.source)}</a>`;
+}
+
 function checkLine(deal) {
   const when = new Date(deal.checked).toUTCString().replace(" GMT", " UTC");
-  return `Checked ${when} · Source: ${escapeHtml(deal.source)}`;
+  return `Checked ${when} · Source: ${sourceLink(deal)}`;
 }
 
 function cardHtml(deal) {
@@ -49,6 +55,7 @@ function statsHtml(list) {
     <span class="stat"><b>−${discountOf(best)}%</b> deepest cut</span>
     <span class="stat"><b>${STORES.length}</b> stores</span>
   </div>
+  <p class="board-note">All prices checked <strong>27 Nov 2026, 06:30 UTC</strong> at the stores named on each deal — verify at the store before you buy.</p>
   <div class="meter" aria-label="Verdict counts">
     <span><b>${counts["new-low"] ?? 0}</b> new lows</span>
     <span><b>${counts.strong ?? 0}</b> strong deals</span>

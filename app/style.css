@@ -59,6 +59,9 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .stat b { color: var(--amber); font-size: 17px; margin-right: 4px; }
 
+.board-note { color: var(--muted); font-size: 13.5px; margin: 2px 0 12px; }
+.board-note strong { color: var(--ink); }
+
 .meter {
   display: flex;
   flex-wrap: wrap;

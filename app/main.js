@@ -60,19 +60,22 @@ function bindControls(filters) {
   }
 }
 
-function render() {
+function render(focusMain = false) {
   const { path, filters } = readRoute();
   if (path.startsWith("/deal/")) {
     app.innerHTML = detailView(path.slice("/deal/".length));
     document.title = "Deal Lantern — Deal detail";
-    return;
+  } else {
+    app.innerHTML = listView(filters);
+    bindControls(filters);
+    document.title = "Deal Lantern — Real Black Friday Deals, Checked Today";
   }
-  app.innerHTML = listView(filters);
-  bindControls(filters);
-  document.title = "Deal Lantern — Real Black Friday Deals, Checked Today";
+  // Moving between pages moves keyboard focus with it; typing in the search
+  // box re-renders the list in place, so it never steals focus there.
+  if (focusMain) app.focus({ preventScroll: true });
 }
 
-window.addEventListener("hashchange", render);
+window.addEventListener("hashchange", () => render(true));
 render();
 
 // A tiny self-check for the console: the board never renders empty by mistake.
