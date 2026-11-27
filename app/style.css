@@ -1,0 +1,199 @@
+/* Deal Lantern — one stylesheet for the whole finder. Dark shelves, a warm
+   lantern-amber accent, cards that read at a glance on desktop and phone. */
+
+:root {
+  --bg: #14100c;
+  --panel: #1f1913;
+  --panel2: #2a2118;
+  --line: #3a2f22;
+  --ink: #f5ead6;
+  --muted: #b8a88f;
+  --amber: #ffb224;
+  --amber-ink: #241a05;
+  --green: #7ddba3;
+  --red: #ff8a7a;
+  --blue: #8ecbff;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+a { color: var(--amber); }
+a:hover { text-decoration-thickness: 2px; }
+
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+
+.top {
+  background: linear-gradient(180deg, #2b1f10, #1c150c);
+  border-bottom: 1px solid var(--line);
+  padding: 22px 0 16px;
+}
+.brand {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: var(--amber);
+  text-decoration: none;
+}
+.tagline { margin: 4px 0 0; color: var(--muted); font-size: 15px; }
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px 0 6px;
+}
+.stat {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px 14px;
+  font-size: 14px;
+}
+.stat b { color: var(--amber); font-size: 17px; margin-right: 4px; }
+
+.meter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 18px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.meter span {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+.meter b { color: var(--ink); }
+
+.controls {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px;
+  display: grid;
+  gap: 10px;
+}
+.controls input[type="search"],
+.controls select {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+}
+.controls input[type="search"]:focus,
+.controls select:focus { outline: 2px solid var(--amber); outline-offset: 1px; }
+.row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 6px 13px;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.chip[aria-pressed="true"] {
+  background: var(--amber);
+  border-color: var(--amber);
+  color: var(--amber-ink);
+  font-weight: 700;
+}
+.count { color: var(--muted); font-size: 14px; margin: 14px 0 4px; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 14px;
+  list-style: none;
+  margin: 8px 0 28px;
+  padding: 0;
+}
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.card h3 { margin: 0; font-size: 18px; line-height: 1.3; }
+.card h3 a { color: var(--ink); text-decoration: none; }
+.card h3 a:hover { color: var(--amber); }
+.meta { color: var(--muted); font-size: 13px; }
+.price-row { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.now { font-size: 28px; font-weight: 800; color: var(--amber); }
+.now small { font-size: 14px; font-weight: 600; }
+.was { color: var(--muted); text-decoration: line-through; }
+.off {
+  background: var(--amber);
+  color: var(--amber-ink);
+  font-weight: 800;
+  border-radius: 7px;
+  padding: 2px 8px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.save { color: var(--green); font-weight: 700; font-size: 14px; white-space: nowrap; }
+.verdict {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 13px;
+  font-weight: 700;
+  width: fit-content;
+}
+.verdict.new-low { background: #123f2a; color: var(--green); border: 1px solid #2c6b45; }
+.verdict.strong { background: #12283f; color: var(--blue); border: 1px solid #2c5270; }
+.verdict.good { background: #3a2f10; color: var(--amber); border: 1px solid #6b5518; }
+.verdict.routine { background: #3a1a16; color: var(--red); border: 1px solid #6b332c; }
+.note { font-size: 14px; color: var(--ink); margin: 0; }
+.checked { font-size: 12.5px; color: var(--muted); }
+.store-btn {
+  margin-top: auto;
+  display: inline-block;
+  text-align: center;
+  background: var(--amber);
+  color: var(--amber-ink);
+  font-weight: 800;
+  border-radius: 10px;
+  padding: 10px 14px;
+  text-decoration: none;
+}
+.store-btn:hover { filter: brightness(1.08); }
+
+.detail { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; margin: 18px 0 28px; }
+.detail h1 { margin: 0 0 6px; font-size: 26px; line-height: 1.25; }
+.detail .blurb { color: var(--muted); margin: 0 0 14px; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin: 16px 0; }
+.fact { background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 14px; }
+.fact b { display: block; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.4px; }
+.compare { width: 100%; border-collapse: collapse; margin: 8px 0 16px; font-size: 15px; }
+.compare th, .compare td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+.compare th { color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: 0.4px; }
+.best { color: var(--green); font-weight: 800; }
+.back { display: inline-block; margin: 18px 0 0; }
+.empty { background: var(--panel); border: 1px dashed var(--line); border-radius: var(--radius); padding: 28px; text-align: center; color: var(--muted); }
+.foot { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); padding: 18px 16px 34px; }
+
+@media (max-width: 640px) {
+  .brand { font-size: 25px; }
+  .row { grid-template-columns: 1fr; }
+  .now { font-size: 24px; }
+  .detail h1 { font-size: 22px; }
+}
